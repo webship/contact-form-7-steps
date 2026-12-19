@@ -16,7 +16,7 @@
 #   SITE_DIR              the project folder                                    (default a new temporary folder)
 #   WORDPRESS_VERSION     the WordPress release                                 (default latest)
 #   CONTACT_FORM_7_VERSION  the plugin's release, from the plugin directory     (default the latest stable)
-#   PHP_VERSION           the PHP of the web container                          (default 8.4)
+#   PHP_VERSION           the PHP of the web container (8.3 or later: the plugin asks for it)  (default 8.4)
 #   THEME                 a theme of the theme directory to activate            (default: the theme WordPress installs with)
 #   SITE_TITLE            the name of the site                                  (default Webship Events)
 #   MEMORY_LIMIT          a memory cap for the web and db containers, e.g. 1g   (default none)

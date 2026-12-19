@@ -25,7 +25,11 @@ function webship_host() {
 	return $host ? $host : 'example.com';
 }
 
-/** The event registration form: one field of each kind a form offers, its two mails and its messages. */
+/**
+ * The event registration form: one field of each kind a form offers, its two mails and its messages. Its mails name
+ * the event and the administrator account of the suite, not the site's own title and address, so that they read the
+ * same on any site built with these forms.
+ */
 function webship_registration_form() {
 	$form = <<<'FORM'
 <label> Your name
@@ -82,10 +86,10 @@ FORM;
 		'form'                => $form,
 		'mail'                => array(
 			'active'             => true,
-			'subject'            => '[_site_title] registration: "[your-subject]"',
-			'sender'             => "[_site_title] <wordpress@{$host}>",
-			'recipient'          => '[_site_admin_email]',
-			'body'               => "From: [your-name] [your-email]\nPhone: [your-phone]\nWebsite: [your-website]\nSeats: [your-seats]\nDate: [your-date]\nSession: [your-session]\nContact by: [your-contact]\nTopics: [your-topics]\nSubject: [your-subject]\n\nMessage:\n[your-message]\n\n-- \nThis e-mail was sent from the event registration form on [_site_title] ([_site_url])",
+			'subject'            => 'Webship Events registration: "[your-subject]"',
+			'sender'             => "Webship Events <wordpress@{$host}>",
+			'recipient'          => 'administrator@example.com',
+			'body'               => "From: [your-name] [your-email]\nPhone: [your-phone]\nWebsite: [your-website]\nSeats: [your-seats]\nDate: [your-date]\nSession: [your-session]\nContact by: [your-contact]\nTopics: [your-topics]\nSubject: [your-subject]\n\nMessage:\n[your-message]\n\n-- \nThis e-mail was sent from the event registration form of Webship Events ([_site_url])",
 			'additional_headers' => 'Reply-To: [your-email]',
 			'attachments'        => '[your-file]',
 			'use_html'           => false,
@@ -93,11 +97,11 @@ FORM;
 		),
 		'mail_2'              => array(
 			'active'             => true,
-			'subject'            => 'Your registration on [_site_title]',
-			'sender'             => "[_site_title] <wordpress@{$host}>",
+			'subject'            => 'Your registration on Webship Events',
+			'sender'             => "Webship Events <wordpress@{$host}>",
 			'recipient'          => '[your-email]',
-			'body'               => "Hello [your-name],\n\nThank you for registering for the [your-session] session ([your-seats] seats).\n\nSubject: [your-subject]\n\n-- \nThis e-mail was sent from the event registration form on [_site_title] ([_site_url])",
-			'additional_headers' => 'Reply-To: [_site_admin_email]',
+			'body'               => "Hello [your-name],\n\nThank you for registering for the [your-session] session ([your-seats] seats).\n\nSubject: [your-subject]\n\n-- \nThis e-mail was sent from the event registration form of Webship Events ([_site_url])",
+			'additional_headers' => 'Reply-To: administrator@example.com',
 			'attachments'        => '',
 			'use_html'           => false,
 			'exclude_blank'      => false,
@@ -111,8 +115,10 @@ FORM;
 function webship_forms() {
 	$contact = WPCF7_ContactForm::get_template( array( 'title' => 'Contact form 1' ) );
 	$host    = webship_host();
+	// Its mail goes to the administrator account of the suite, whatever address the site's installer has.
 	$mail    = $contact->prop( 'mail' );
-	$mail['sender'] = "[_site_title] <wordpress@{$host}>";
+	$mail['sender']    = "[_site_title] <wordpress@{$host}>";
+	$mail['recipient'] = 'administrator@example.com';
 	$mail_2  = $contact->prop( 'mail_2' );
 	$mail_2['sender'] = "[_site_title] <wordpress@{$host}>";
 	return array(

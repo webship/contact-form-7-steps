@@ -26,7 +26,7 @@ jobs:
     # plugin directory, the accounts of the suite and the test forms with their pages, on two lanes:
     #   - block-theme: the theme WordPress installs with (a block theme) on PHP 8.4 and Node.js 24 (the lowest the
     #     pack's engines field accepts), then the assertions that must fail (tests/must-fail);
-    #   - classic-theme: a classic theme (Twenty Twenty-One) on PHP 8.2 and Node.js 26 (the latest LTS).
+    #   - classic-theme: a classic theme (Twenty Twenty-One) on PHP 8.3 (the oldest PHP the plugin accepts) and Node.js 26 (the latest LTS).
     name: contact-form-7-steps test suite (${{ matrix.lane }}, Node.js ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -41,7 +41,7 @@ jobs:
             must_fail: true
           - lane: classic-theme
             node: '26'
-            php: '8.2'
+            php: '8.3'
             theme: twentytwentyone
             must_fail: false
     env:

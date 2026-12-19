@@ -355,15 +355,15 @@ runs against, in a DDEV project of type `wordpress` with PHP 8.4 and Node.js 24.
 
 | What | The test content |
 | --- | --- |
-| "Contact form 1" on the page "Contact" (`/contact/`) | The plugin's own first form: "Your name", "Your email", "Subject" (required) and "Your message (optional)", "Submit"; its mail to the administrator, its sender an address of the site's domain |
+| "Contact form 1" on the page "Contact" (`/contact/`) | The plugin's own first form: "Your name", "Your email", "Subject" (required) and "Your message (optional)", "Submit"; its mail to `administrator@example.com` (the suite's administrator, whatever address the site's installer has), its sender an address of the site's domain |
 | "Webship event registration" on the page "Event registration" (`/event-registration/`) | "Your name" and "Your email" (required), "Phone", "Website", "Number of seats" (required, 1 to 5), "Preferred date", "Session" (a required menu: Morning, Afternoon, Evening), "How should we contact you?" (radio buttons: Email, Phone), "Topics" (boxes: Testing, Building, Hosting), "Subject" (required), "Your message (optional)" (at most 500 characters), "Attachment (optional)" (a .txt or .pdf file of at most 1 MB), the quiz "What is 2 + 3?" (5), a box of agreement, "Register" |
-| The mails of the registration | To the administrator: "Webship Events registration: "<subject>"", every field, Reply-To the visitor, the file attached; the second mail to the visitor: "Your registration on Webship Events", Reply-To the administrator |
+| The mails of the registration | To `administrator@example.com`: "Webship Events registration: "<subject>"", every field, Reply-To the visitor, the file attached; the second mail to the visitor: "Your registration on Webship Events", Reply-To `administrator@example.com`. They name the event, not the site's title, so they read the same on any site built with these forms |
 
 The site's mail goes to the project's Mailpit (`https://contactform7steps.ddev.site:8026`).
 
 CI builds it twice, see [`.github/workflows/test.yml`](.github/workflows/test.yml): on the block theme WordPress
 installs with, PHP 8.4 and Node.js 24 (with the assertions that must fail), and on a classic theme (Twenty Twenty-One),
-PHP 8.2 and Node.js 26. Each lane runs the suite twice and compares what the site holds before the first run and after
+PHP 8.3 (the oldest PHP the plugin accepts) and Node.js 26. Each lane runs the suite twice and compares what the site holds before the first run and after
 each run (`COUNTS_ONLY=1`): the forms and a fingerprint of each one's fields, mails and messages, the pages that show a
 form, the pages by status, and the accounts' roles.
 
@@ -480,7 +480,7 @@ npx cucumber-js --dry-run
 SITE_DIR="$PWD/../forms-site" .github/scripts/build-ddev-site.sh
 npx cucumber-js          # the whole suite
 npm run test:must-fail   # the assertions that must fail, each with its message and a hint
-THEME=twentytwentyone PHP_VERSION=8.2 SITE_DIR="$PWD/../forms-site-classic" .github/scripts/build-ddev-site.sh
+THEME=twentytwentyone PHP_VERSION=8.3 SITE_DIR="$PWD/../forms-site-classic" .github/scripts/build-ddev-site.sh
 npx cucumber-js
 ```
 

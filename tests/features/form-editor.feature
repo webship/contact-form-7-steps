@@ -18,7 +18,8 @@ Feature: Building a form in the administration
     And the form template should have the required field "your-plan"
     And the form template should have the required field "your-terms"
     And the form template should not have the field "your-phone"
-    When I set the "Subject" of the mail to "Quote request from [your-name]"
+    When I set the "To" of the mail to "administrator@example.com"
+    And I set the "Subject" of the mail to "Quote request from [your-name]"
     And I set the "Additional headers" of the mail to "Reply-To: [your-work-email]"
     And I set the message "Sender's message was sent successfully" to "Thanks, we will send you a quote."
     And I save the form
@@ -84,7 +85,7 @@ Feature: Building a form in the administration
     Given I am a logged in user with the "editor" user
     When I open the form "Contact form 1"
     Then the message "Validation errors occurred" should be "One or more fields have an error. Please check and try again."
-    And the "To" of the mail should be "[_site_admin_email]"
+    And the "To" of the mail should be "administrator@example.com"
 
   Scenario: A form is copied and deleted from its editor
     Given I am a logged in user with the "editor" user
